@@ -3,6 +3,7 @@ import glob
 import os
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 COLORS = ["#257de0", "#f47230", "#00b894"]  # colorblind-safe
@@ -35,10 +36,11 @@ def main():
         parser.error(f"at most {len(COLORS)} joints can be plotted at once")
 
     fig, axes = plt.subplots(2, 1, sharex=True, figsize=(9, 6), layout="constrained")
-    panels = [("dof_pos_", "Position [rad]"), ("dof_vel_", "Velocity [rad/s]")]
+    panels = [("dof_pos_", "Position [deg]"), ("dof_vel_", "Velocity [deg/s]")]
+    # The CSV file is in rad and rad/s
     for ax, (prefix, ylabel) in zip(axes, panels):
         for joint, color in zip(args.joint, COLORS):
-            ax.plot(df["time"], df[prefix + joint], color=color, linewidth=1.5, label=joint)
+            ax.plot(df["time"], np.degrees(df[prefix + joint]), color=color, linewidth=1.5, label=joint)
         ax.set_ylabel(ylabel, color=INK)
         ax.grid(True, color=GRID, linewidth=0.8)
         ax.tick_params(colors=INK)
