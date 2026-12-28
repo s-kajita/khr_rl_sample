@@ -96,13 +96,15 @@ class KHREnv:
         self.actions_dof_idx = torch.argsort(self.motors_dof_idx)
 
         #ロータイナーシャの設定 set armature:  default = 0.1 kgm^2
-        self.robot.set_dofs_armature(self.env_cfg["armature"])
+        #self.robot.set_dofs_armature(self.env_cfg["armature"])  # この書き方では floating jointの６自由度にもarmatureが設定される
+        #self.robot.set_dofs_armature(self.env_cfg["armature"]*self.num_actions , self.motors_dof_idx) # 駆動関節のみに設定 (間違い。12倍される)
+        self.robot.set_dofs_armature(self.env_cfg["armature"] , self.motors_dof_idx) # 駆動関節のみにarmatureを設定
 
         # PD control parameters
         self.kp = self.env_cfg["kp"]
         self.kd = self.env_cfg["kd"]
-        self.robot.set_dofs_kp([self.kp] * self.num_actions, self.motors_dof_idx)
-        self.robot.set_dofs_kv([self.kd] * self.num_actions, self.motors_dof_idx)
+        self.robot.set_dofs_kp( self.kp , self.motors_dof_idx)
+        self.robot.set_dofs_kv( self.kd , self.motors_dof_idx)
 
         # Define global gravity direction vector
         self.global_gravity = torch.tensor([0.0, 0.0, -1.0], dtype=gs.tc_float, device=gs.device)

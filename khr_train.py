@@ -98,11 +98,11 @@ def get_cfgs():
             "r_ankle_roll",
         ],
 
-        # PD
-        "kp": 25.0,
-        "kd": 0.5,  
- 
-        "armature": 0.01,   # [kgm^2]  default 0.1
+        # PD feedback gain
+        "kp": 20.0,
+        "kd": 0.8,  
+        # Servomotor effective roter inertia
+        "armature": 0.015,   # [kgm^2]  default 0.1
         
         # termination
         "termination_if_roll_greater_than": 50,  # degree
