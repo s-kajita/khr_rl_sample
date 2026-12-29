@@ -592,6 +592,10 @@ class KHREnv:
         #return torch.sum(torch.square(self.dof_pos[:,[1,2,7,8]]), dim=1)
         return torch.sum(torch.square(self.dof_pos[:,[1,7]]), dim=1)
     
+    def _reward_hip_yaw(self):
+        # Penalize hip yaw rotation (l_hip_yaw, r_hip_yaw) to prevent pigeon-toed / duck-footed walking
+        return torch.sum(torch.square(self.dof_pos[:, [0, 6]]), dim=1)
+
     def _reward_orientation(self):
         # Function borrowed from https://github.com/unitreerobotics/unitree_rl_gym
         # Under BSD-3 License

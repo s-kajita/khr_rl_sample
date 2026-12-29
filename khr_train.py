@@ -165,6 +165,7 @@ def get_cfgs():
             "lin_vel_z": -0.1,
             "action_rate": -0.05, #-0.05
             "similar_to_default": -0.1,
+            "hip_yaw": -1.0,          # prevent pigeon-toed walking
             "base_height": -10.0,
             ##################### 追加された報酬項
             "alive" : 0.5,
