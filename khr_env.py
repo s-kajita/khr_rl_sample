@@ -387,7 +387,7 @@ class KHREnv:
         )
         
         if self.obs_cfg['add_noise']:
-            self.obs_buf += gs_rand_float(-1.0, 1.0, (self.num_obs,), self.device) * self.obs_noise
+            self.obs_buf += gs_rand_float(-1.0, 1.0, (self.num_envs, self.num_obs), self.device) * self.obs_noise
         
         self.privileged_obs_buf = torch.cat(
             [
