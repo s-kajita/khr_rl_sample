@@ -155,7 +155,8 @@ def get_cfgs():
         }
     }
     reward_cfg = {
-        "tracking_sigma": 0.25,
+        "tracking_sigma": 0.25,       # angular velocity
+        "tracking_sigma_lin": 0.05,   # linear velocity (0.25 is too loose for +-0.2 m/s commands)
         "base_height_target": 0.2395,   # 0.254
         "feet_height_target": 0.035,
         "reward_scales": {
