@@ -352,6 +352,10 @@ class KHREnv:
                 value.zero_()
             else:
                 value.masked_fill_(envs_idx, 0.0)
+        # No episode finished at this step: do not log, otherwise zeros are averaged in and the curves oscillate
+        if envs_idx is not None and n_envs == 0:
+            del self.extras["episode"]
+
         #domain randomization
 
         if self.env_cfg['randomize_base_mass']:
