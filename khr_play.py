@@ -181,7 +181,7 @@ def main():
 
     joy = init_joystick()
 
-    gs.init(backend=gs.cpu)
+    gs.init(backend=gs.cpu,logging_level="warning")
 
     log_dir = f"logs/{args.exp_name}"
     with open(f"logs/{args.exp_name}/cfgs.pkl", "rb") as f:
